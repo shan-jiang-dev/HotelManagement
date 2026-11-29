@@ -93,7 +93,11 @@ CREATE DATABASE hotelmanagement;
 
 Update `src/main/resources/application.yml` with your MySQL credentials
 
-### 4. Run the Application
+### 4. Start the Rating Service
+
+Make sure the independent Rating service is running on port 8084 before testing inter-service communication.
+
+### 5. Run the Application
 
 ```bash
 mvn spring-boot:run
@@ -103,6 +107,7 @@ The application will start at:
 
 `http://localhost:8080`
 
+	
 ## API Testing
 
 The REST endpoints were tested using Postman.
@@ -117,4 +122,6 @@ The REST endpoints were tested using Postman.
 
 
 **Author:** [Shan Jiang](https://github.com/shan-jiang-dev)
+	
+
 
