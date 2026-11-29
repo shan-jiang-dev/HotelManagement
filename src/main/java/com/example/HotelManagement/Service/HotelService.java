@@ -10,6 +10,7 @@ import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 
+import com.example.HotelManagement.Communicator.RestClientCommunicator;
 import com.example.HotelManagement.DTO.HotelDTO;
 import com.example.HotelManagement.DTO.UpdateHotelAddressDTO;
 import com.example.HotelManagement.Entity.Hotel;
@@ -20,6 +21,9 @@ public class HotelService {
 
 	@Autowired
 	HotelRepository hotelRepository;
+	
+	@Autowired
+	RestClientCommunicator restClientCommunicator;
 	
 	public ResponseEntity<Hotel> saveHotel(HotelDTO hotelDTO) {
 		
@@ -42,9 +46,12 @@ public class HotelService {
 	public ResponseEntity<Hotel> getHotelById(Long id) {
 		
 		Optional<Hotel> hotelBox = hotelRepository.findById(id);
+		Float hotelActualRating = restClientCommunicator.getActualHotelRating(id);
+		Hotel hotel = hotelBox.get();
+		hotel.setRating(hotelActualRating); // get it from another micro-service Rating Service
 		
 		if (hotelBox.isPresent()) {
-			return new ResponseEntity<Hotel>(hotelBox.get(), HttpStatus.OK);
+			return new ResponseEntity<Hotel>(hotel, HttpStatus.OK);
 		}
 		return new ResponseEntity<Hotel>(HttpStatus.NO_CONTENT);
 	}
