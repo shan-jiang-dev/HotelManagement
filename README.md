@@ -21,14 +21,14 @@ The application provides CRUD operations for hotel records, persists data in MyS
 | Spring Security | Authentication and API security |
 
 ## Features
-
+## 1. Hotel Management(CRUD Operations)
 - **Create Hotels:** Add new hotel records to the database.
 - **Retrieve Hotels:** Retrieve all hotel records or find a specific hotel by ID.
 - **Update Hotels:** Modify existing hotel information.
 - **Delete Hotels:** Remove hotel records by ID.
 - **Database Persistence:** Store and manage hotel data using MySQL and Spring Data JPA.
 
-## Microservice Communication
+## 2. Microservice Communication
 
 The HotelManagement service communicates with an independent Rating service to retrieve hotel ratings.
 
@@ -51,7 +51,6 @@ The HotelManagement service communicates with an independent Rating service to r
 4. Rating retrieves the hotel's actual rating from its database.
 5. Rating returns the rating as a Float in the HTTP response body.
 6. HotelManagement receives the response and uses the returned rating.
-
 
 ## Security
 
