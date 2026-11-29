@@ -1,6 +1,8 @@
 # Hotel Management System
 
-A RESTful backend application built with Java and Spring Boot for managing hotel records. Implements CRUD operations through REST APIs and persists data in a MySQL relational database using Spring Data JPA.
+A RESTful backend application built with Java and Spring Boot to manage hotel information and retrieve hotel ratings through microservice communication.
+
+The application provides CRUD operations for hotel records, persists data in MySQL using Spring Data JPA, and communicates with an independent Rating microservice using Spring RestClient.
 
 ## Tech Stack
 
@@ -12,6 +14,7 @@ A RESTful backend application built with Java and Spring Boot for managing hotel
 | Spring Data JPA | Data access and repository abstraction |
 | Hibernate | ORM and entity persistence |
 | MySQL | Relational database |
+| Spring RestClient | Inter-service HTTP communication |
 | Maven | Dependency management and build automation |
 | Lombok | Boilerplate code reduction |
 | Postman | REST API testing |
@@ -24,6 +27,31 @@ A RESTful backend application built with Java and Spring Boot for managing hotel
 - **Update Hotels:** Modify existing hotel information.
 - **Delete Hotels:** Remove hotel records by ID.
 - **Database Persistence:** Store and manage hotel data using MySQL and Spring Data JPA.
+
+## Microservice Communication
+
+The HotelManagement service communicates with an independent Rating service to retrieve hotel ratings.
+
+- Uses Spring RestClient to send HTTP GET requests to the Rating service.
+- Retrieves hotel ratings based on the hotel ID.
+- Uses ResponseEntity<Float> to handle the HTTP response.
+- Separates hotel management and rating responsibilities into independent services.
+
+
+| Microservice | Port | Responsibility |
+|---|---|---|
+| HotelManagement | 8080 | Manages hotel records and retrieves hotel ratings |
+| RatingService | 8084 | Manages and provides hotel rating information |
+
+
+## Inter-Service Communication Flow
+1. The client sends an HTTP request to HotelManagement.
+2. HotelManagement retrieves the corresponding hotel information from its database.
+3. The Service Layer uses RestClient to send an HTTP GET request to the Rating service.
+4. Rating retrieves the hotel's actual rating from its database.
+5. Rating returns the rating as a Float in the HTTP response body.
+6. HotelManagement receives the response and uses the returned rating.
+
 
 ## Security
 
